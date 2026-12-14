@@ -440,6 +440,17 @@ export function createApp() {
     } else if (typeof customHtml === 'string') {
       sourceHtml = sanitizeHtml(customHtml);
       sourceVarsMeta = existingDraft?.variablesSchema || [];
+      if (sourceVarsMeta.length === 0 && resolvedTemplateId) {
+        const tplPath = safeResolve(TEMPLATES_DIR, String(resolvedTemplateId));
+        if (tplPath) {
+          try {
+            const tpl = await readJsonFile(tplPath);
+            sourceVarsMeta = tpl.variables || [];
+          } catch {
+            // ignore missing template
+          }
+        }
+      }
     } else if (existingDraft) {
       sourceHtml = existingDraft.html || '';
       sourceVarsMeta = existingDraft.variablesSchema || [];

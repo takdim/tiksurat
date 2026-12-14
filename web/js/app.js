@@ -347,6 +347,7 @@ function setupModals() {
         name,
         category: 'custom',
         html: editor.getHTML(),
+        variables: sidebar.getSchema(),
         pageSettings: state.pageSettings,
       }),
     });
@@ -361,6 +362,123 @@ function setupModals() {
   });
 
   return { openAddVar, openSaveTpl };
+}
+
+function setupInlineVariablePopover() {
+  const popover = document.createElement('div');
+  popover.id = 'var-inline-popover';
+  popover.className = 'no-print hidden fixed z-50 w-80 max-w-[calc(100vw-24px)] bg-surface border border-outline rounded-lg shadow-xl overflow-hidden';
+  document.body.appendChild(popover);
+
+  const hidePopover = () => {
+    popover.classList.add('hidden');
+    popover.innerHTML = '';
+  };
+
+  const escapeText = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const mountEl = document.getElementById('editor-mount');
+  mountEl.addEventListener('click', (e) => {
+    const chip = e.target.closest?.('span[data-var]');
+    if (!chip) {
+      hidePopover();
+      return;
+    }
+
+    const key = normalizeVarKey(chip.getAttribute('data-var') || '');
+    if (!key) return;
+    const meta = sidebar.getFieldMeta(key);
+    if (!meta?.options?.length) {
+      hidePopover();
+      sidebar.focusField(key);
+      return;
+    }
+
+    e.stopPropagation();
+    const currentVal = sidebar.getValues()[key] || '';
+
+    const listButtons = meta.options
+      .map((opt, idx) => {
+        const isSelected = currentVal === opt.value;
+        const linkedSummary = opt.linked
+          ? Object.entries(opt.linked)
+              .map(([lk, lv]) => (lk.startsWith('nip') ? `NIP. ${lv}` : lv))
+              .join(' · ')
+          : '';
+        return `
+          <button type="button" data-opt-idx="${idx}"
+            class="w-full text-left px-3 py-2 flex items-start justify-between gap-2 text-[12px] hover:bg-primary-container/60 ${
+              isSelected ? 'bg-primary-container text-on-primary-container font-medium' : 'text-on-surface'
+            }">
+            <div class="min-w-0">
+              <div class="truncate">${escapeText(opt.value)}</div>
+              ${linkedSummary ? `<div class="text-[11px] text-on-surface-muted truncate">${escapeText(linkedSummary)}</div>` : ''}
+            </div>
+            ${isSelected ? '<span class="material-symbols-outlined text-primary shrink-0" style="font-size:16px;">check</span>' : ''}
+          </button>`;
+      })
+      .join('');
+
+    popover.innerHTML = `
+      <div class="px-3 py-2 border-b border-outline bg-surface-subtle flex items-center justify-between gap-2">
+        <span class="text-[12px] font-semibold text-on-surface truncate">Pilih ${escapeText(meta.label || key)}</span>
+        <button type="button" data-popover-close class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined" style="font-size:16px;">close</span>
+        </button>
+      </div>
+      <div class="max-h-64 overflow-y-auto py-1 divide-y divide-outline/50">
+        ${listButtons}
+      </div>
+      <div class="px-3 py-2 border-t border-outline bg-surface-subtle flex items-center justify-between gap-2 text-[11px]">
+        <button type="button" data-popover-manual class="text-primary font-medium hover:underline">Ketik manual...</button>
+        ${currentVal ? '<button type="button" data-popover-clear class="text-error hover:underline">Kosongkan</button>' : ''}
+      </div>
+    `;
+
+    popover.querySelector('[data-popover-close]')?.addEventListener('click', hidePopover);
+    popover.querySelector('[data-popover-manual]')?.addEventListener('click', () => {
+      hidePopover();
+      sidebar.focusField(key, { manual: true });
+    });
+    popover.querySelector('[data-popover-clear]')?.addEventListener('click', () => {
+      sidebar.setFieldValue(key, '', { applyLinked: false, shouldRender: true });
+      hidePopover();
+    });
+    popover.querySelectorAll('[data-opt-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const opt = meta.options[Number(btn.getAttribute('data-opt-idx'))];
+        if (opt) {
+          sidebar.setFieldValue(key, opt.value, { applyLinked: true, shouldRender: true });
+        }
+        hidePopover();
+      });
+    });
+
+    popover.classList.remove('hidden');
+    const rect = chip.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const left = Math.min(Math.max(12, rect.left), window.innerWidth - popRect.width - 12);
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const top = spaceBelow >= popRect.height + 12 || spaceBelow >= rect.top
+      ? Math.min(rect.bottom + 6, window.innerHeight - popRect.height - 12)
+      : Math.max(12, rect.top - popRect.height - 6);
+
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+  });
+
+  popover.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', hidePopover);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hidePopover();
+  });
+  document.getElementById('workspace-main')?.addEventListener('scroll', hidePopover);
 }
 
 async function init() {
@@ -380,6 +498,7 @@ async function init() {
   });
 
   const { openAddVar, openSaveTpl } = setupModals();
+  setupInlineVariablePopover();
 
   editor = await createLetterEditor({
     element: document.getElementById('editor-mount'),

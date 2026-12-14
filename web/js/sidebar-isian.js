@@ -1,6 +1,7 @@
 /**
  * Sidebar "Isian": scans variables from editor HTML, tracks X/Y filled count,
- * syncs input values in real time, and supports adding/clearing variables.
+ * syncs input/dropdown values in real time (including linked fields), and supports
+ * switching between preset dropdown options and manual text input.
  */
 import { normalizeVarKey } from './editor-setup.js';
 
@@ -10,6 +11,36 @@ function formatLabel(key) {
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeOptions(rawOptions) {
+  if (!Array.isArray(rawOptions)) return [];
+  const out = [];
+  for (const item of rawOptions) {
+    if (typeof item === 'string') {
+      const value = item.trim();
+      if (value) out.push({ value, label: value });
+    } else if (item && typeof item === 'object' && item.value) {
+      const value = String(item.value).trim();
+      if (!value) continue;
+      const label = typeof item.label === 'string' && item.label.trim() ? item.label.trim() : value;
+      const opt = { value, label };
+      if (item.linked && typeof item.linked === 'object') {
+        opt.linked = { ...item.linked };
+      }
+      out.push(opt);
+    }
+  }
+  return out;
 }
 
 export function createIsianSidebar({ getEditor, onValuesChange }) {
@@ -23,6 +54,7 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
 
   let values = {};
   let schemaMeta = new Map();
+  const manualKeys = new Set();
 
   function setOpen(isOpen) {
     sidebar.classList.toggle('hidden', !isOpen);
@@ -42,6 +74,7 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
 
   clearBtn.addEventListener('click', () => {
     values = {};
+    manualKeys.clear();
     getEditor()?.updateVariableValues(values);
     render();
     onValuesChange?.(values);
@@ -49,9 +82,13 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
 
   function setSchema(varsArray = [], initialValues = {}) {
     schemaMeta = new Map();
+    manualKeys.clear();
     for (const v of varsArray) {
       if (!v?.key) continue;
-      schemaMeta.set(v.key, v);
+      schemaMeta.set(v.key, {
+        ...v,
+        options: normalizeOptions(v.options),
+      });
     }
     values = { ...(initialValues || {}) };
     render();
@@ -87,6 +124,7 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
         key,
         label: meta.label || formatLabel(key),
         placeholder: meta.placeholder || `mis. ${formatLabel(key)}`,
+        options: normalizeOptions(meta.options),
         count: counts.get(key) || 1,
       };
     });
@@ -99,11 +137,36 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
     badgeCount.textContent = `${filled}/${total} terisi`;
   }
 
+  function setFieldValue(key, val, { applyLinked = true, shouldRender = true } = {}) {
+    const cleanVal = val === null || val === undefined ? '' : String(val);
+    values[key] = cleanVal;
+
+    if (applyLinked && cleanVal) {
+      const meta = schemaMeta.get(key);
+      const matched = meta?.options?.find((opt) => opt.value === cleanVal);
+      if (matched?.linked) {
+        for (const [linkedKey, linkedVal] of Object.entries(matched.linked)) {
+          manualKeys.delete(linkedKey);
+          values[linkedKey] = linkedVal;
+        }
+      }
+    }
+
+    getEditor()?.updateVariableValues(values);
+    if (shouldRender) {
+      render();
+    }
+    onValuesChange?.(values);
+  }
+
   function render() {
     const fields = scanFromEditor();
     updateCounters(fields);
 
-    const activeKey = document.activeElement?.getAttribute?.('data-field');
+    const activeEl = document.activeElement;
+    const activeKey = activeEl?.getAttribute?.('data-field');
+    const selStart = activeEl?.tagName === 'INPUT' ? activeEl.selectionStart : null;
+    const selEnd = activeEl?.tagName === 'INPUT' ? activeEl.selectionEnd : null;
     listEl.innerHTML = '';
 
     if (fields.length === 0) {
@@ -117,12 +180,16 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
     for (const f of fields) {
       const val = values[f.key] || '';
       const isFilled = val.trim().length > 0;
+      const hasOptions = f.options.length > 0;
+      const matchesOption = hasOptions && f.options.some((opt) => opt.value === val);
+      const isManualMode = hasOptions && (manualKeys.has(f.key) || (isFilled && !matchesOption));
+
       const card = document.createElement('div');
       card.className = `p-3 rounded-lg border border-outline flex flex-col gap-2 ${
         isFilled ? 'bg-surface' : 'bg-surface-subtle'
       }`;
 
-      card.innerHTML = `
+      const headerHtml = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
             ${
@@ -130,29 +197,106 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
                 ? '<span class="material-symbols-outlined text-success" style="font-size: 15px;">check_circle</span>'
                 : ''
             }
-            <label for="field-${f.key}" class="text-[12px] font-medium text-on-surface truncate">${f.label}</label>
+            <label for="field-${escapeHtml(f.key)}" class="text-[12px] font-medium text-on-surface truncate">${escapeHtml(f.label)}</label>
           </div>
-          <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-surface-desk text-on-surface-muted tabular-nums">${f.count}×</span>
-        </div>
-        <input id="field-${f.key}" data-field="${f.key}" type="text" placeholder="${f.placeholder}"
-          class="w-full px-2.5 py-1.5 rounded-md bg-surface border border-outline text-[12px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
-      `;
+          <div class="flex items-center gap-1 shrink-0">
+            ${
+              isManualMode
+                ? `<button type="button" data-back-dropdown="${escapeHtml(f.key)}" class="text-[11px] font-medium text-primary hover:underline px-1">Daftar</button>`
+                : ''
+            }
+            <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-surface-desk text-on-surface-muted tabular-nums">${f.count}×</span>
+          </div>
+        </div>`;
 
-      const input = card.querySelector('input');
-      input.value = val;
-      input.addEventListener('input', (e) => {
-        values[f.key] = e.target.value;
-        getEditor()?.updateVariableValues(values);
-        updateCounters(fields);
-        onValuesChange?.(values);
-      });
+      if (hasOptions && !isManualMode) {
+        const optionTags = [
+          `<option value="">-- Pilih ${escapeHtml(f.label)} --</option>`,
+          ...f.options.map(
+            (opt) =>
+              `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`
+          ),
+          '<option value="__manual__">✎ Ketik manual...</option>',
+        ].join('');
+
+        card.innerHTML = `
+          ${headerHtml}
+          <select id="field-${escapeHtml(f.key)}" data-field="${escapeHtml(f.key)}"
+            class="w-full px-2.5 py-1.5 rounded-md bg-surface border border-outline text-[12px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            ${optionTags}
+          </select>
+        `;
+
+        const select = card.querySelector('select');
+        select.value = matchesOption ? val : '';
+        select.addEventListener('change', (e) => {
+          if (e.target.value === '__manual__') {
+            manualKeys.add(f.key);
+            render();
+            const inputEl = listEl.querySelector(`input[data-field="${f.key}"]`);
+            if (inputEl) inputEl.focus();
+            return;
+          }
+          setFieldValue(f.key, e.target.value, { applyLinked: true, shouldRender: true });
+        });
+      } else {
+        card.innerHTML = `
+          ${headerHtml}
+          <input id="field-${escapeHtml(f.key)}" data-field="${escapeHtml(f.key)}" type="text" placeholder="${escapeHtml(f.placeholder)}"
+            class="w-full px-2.5 py-1.5 rounded-md bg-surface border border-outline text-[12px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+        `;
+
+        const input = card.querySelector('input');
+        input.value = val;
+        input.addEventListener('input', (e) => {
+          setFieldValue(f.key, e.target.value, { applyLinked: false, shouldRender: false });
+          updateCounters(fields);
+        });
+
+        const backBtn = card.querySelector(`[data-back-dropdown="${f.key}"]`);
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            manualKeys.delete(f.key);
+            if (values[f.key] && !f.options.some((opt) => opt.value === values[f.key])) {
+              values[f.key] = '';
+              getEditor()?.updateVariableValues(values);
+              onValuesChange?.(values);
+            }
+            render();
+            const selEl = listEl.querySelector(`select[data-field="${f.key}"]`);
+            if (selEl) selEl.focus();
+          });
+        }
+      }
 
       listEl.appendChild(card);
     }
 
     if (activeKey) {
-      const el = listEl.querySelector(`input[data-field="${activeKey}"]`);
-      if (el) el.focus();
+      const el = listEl.querySelector(`[data-field="${activeKey}"]`);
+      if (el) {
+        el.focus();
+        if (el.tagName === 'INPUT' && selStart !== null && selEnd !== null) {
+          try {
+            el.setSelectionRange(selStart, selEnd);
+          } catch {
+            // ignore non-selectable input states
+          }
+        }
+      }
+    }
+  }
+
+  function focusField(key, { manual = false } = {}) {
+    setOpen(true);
+    if (manual) {
+      manualKeys.add(key);
+      render();
+    }
+    const el = listEl.querySelector(`[data-field="${key}"]`);
+    if (el) {
+      el.scrollIntoView({ block: 'nearest' });
+      el.focus();
     }
   }
 
@@ -160,7 +304,11 @@ export function createIsianSidebar({ getEditor, onValuesChange }) {
     render,
     setOpen,
     setSchema,
+    setFieldValue,
+    focusField,
     getValues: () => ({ ...values }),
+    getFieldMeta: (key) => schemaMeta.get(key) || null,
+    getSchema: () => Array.from(schemaMeta.values()),
     addMeta: (key, placeholder) => {
       schemaMeta.set(key, { key, label: formatLabel(key), placeholder });
     },

@@ -137,7 +137,41 @@ export function normalizeVariableSyntax(html = '') {
 }
 
 /**
- * Scans all variables in HTML and merges optional metadata (label, placeholder, description).
+ * Normalizes optional dropdown choices for a variable: [{ value, label, linked? }].
+ */
+export function normalizeVariableOptions(rawOptions) {
+  if (!Array.isArray(rawOptions)) return [];
+  const normalized = [];
+  for (const item of rawOptions) {
+    if (typeof item === 'string') {
+      const value = item.trim();
+      if (!value) continue;
+      normalized.push({ value, label: value });
+    } else if (item && typeof item === 'object') {
+      const value = item.value === null || item.value === undefined ? '' : String(item.value).trim();
+      if (!value) continue;
+      const label = typeof item.label === 'string' && item.label.trim() ? item.label.trim() : value;
+      const opt = { value, label };
+      if (item.linked && typeof item.linked === 'object') {
+        const linked = {};
+        for (const [rawK, rawV] of Object.entries(item.linked)) {
+          const k = normalizeVariableKey(rawK);
+          if (!k) continue;
+          const v = rawV === null || rawV === undefined ? '' : String(rawV).trim();
+          if (v) linked[k] = v;
+        }
+        if (Object.keys(linked).length > 0) {
+          opt.linked = linked;
+        }
+      }
+      normalized.push(opt);
+    }
+  }
+  return normalized;
+}
+
+/**
+ * Scans all variables in HTML and merges optional metadata (label, placeholder, description, options).
  */
 export function scanVariables(html = '', existingMeta = []) {
   const normalized = normalizeVariableSyntax(html);
@@ -176,13 +210,18 @@ export function scanVariables(html = '', existingMeta = []) {
 
   return order.map((key) => {
     const meta = metaMap.get(key) || {};
-    return {
+    const options = normalizeVariableOptions(meta.options);
+    const entry = {
       key,
       label: meta.label || formatVariableLabel(key),
       placeholder: meta.placeholder || `mis. ${formatVariableLabel(key)}`,
       description: meta.description || '',
       count: counts.get(key) || 0,
     };
+    if (options.length > 0) {
+      entry.options = options;
+    }
+    return entry;
   });
 }
 

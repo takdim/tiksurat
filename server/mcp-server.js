@@ -77,10 +77,22 @@ server.tool(
           label: z.string().optional(),
           placeholder: z.string().optional(),
           description: z.string().optional(),
+          options: z
+            .array(
+              z.union([
+                z.string(),
+                z.object({
+                  value: z.string(),
+                  label: z.string().optional(),
+                  linked: z.record(z.string()).optional(),
+                }),
+              ])
+            )
+            .optional(),
         })
       )
       .optional()
-      .describe('Metadata variabel opsional.'),
+      .describe('Metadata variabel opsional (termasuk pilihan dropdown options).'),
     pageSettings: z
       .object({
         paperSize: z.enum(['a4', 'f4', 'letter']).optional(),

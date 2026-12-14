@@ -11,6 +11,7 @@
   #editor-toolbar,
   #isian-sidebar,
   #status-pill,
+  #var-inline-popover,
   .modal-backdrop {
     display: none !important;
   }
