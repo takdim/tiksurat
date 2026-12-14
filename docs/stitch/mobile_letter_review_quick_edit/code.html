@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Tugas CFD — Tinjauan Seluler | DIGIDES</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003733',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-desk': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'surface-subtle': '#F8FAFC',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'highlight': '#FEF08A',
+        'on-highlight': '#0F172A',
+        'paper-ink': '#000000',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'paper': ['"Tinos"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'paper-header': ['16px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-title': ['15px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'paper-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .a4-paper-mobile {
+      aspect-ratio: 210 / 297;
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.10), 0 1px 4px -1px rgba(15, 23, 42, 0.05);
+    }
+    .peek-drawer {
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      box-shadow: 0 -6px 24px -4px rgba(15, 23, 42, 0.10);
+    }
+  </style>
+</head>
+<body class="bg-surface-desk text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top Bar -->
+    <header class="bg-surface border-b border-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <!-- Left: Back Icon & Truncated Title -->
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <button type="button" aria-label="Kembali" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Surat Tugas CFD</h1>
+      </div>
+
+      <!-- Right: Segmented Mode Switch Pill + Primary PDF Button -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="inline-flex items-center p-0.5 rounded-full bg-surface-desk border border-outline" role="tablist" aria-label="Mode Tampilan">
+          <button id="tab-preview" type="button" role="tab" aria-selected="true" class="px-gutter-sm py-1 rounded-full bg-surface text-on-surface shadow-sm font-label text-label-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-xs">Preview</span>
+          </button>
+          <button id="tab-isian" type="button" role="tab" aria-selected="false" class="px-gutter-sm py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-xs">Isian</span>
+          </button>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-xs hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">download</span>
+          <span data-design-text-token="label-xs">PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Main Viewport (Preview Mode Active: Centered A4 Paper Sheet) -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col items-center justify-start overflow-y-auto">
+      <article aria-label="Pratinjau Surat Tugas A4" class="a4-paper-mobile w-full max-w-sm bg-surface text-paper-ink font-paper px-gutter-lg py-gutter-lg flex flex-col justify-between">
+        <div>
+          <!-- Kop Surat -->
+          <header class="pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 shrink-0 flex items-center justify-center border border-dashed border-outline-strong rounded-xs bg-surface-subtle" aria-label="Logo Instansi">
+                <svg viewBox="0 0 48 48" class="w-6 h-6 text-on-surface-muted" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M24 5L39 11V23C39 33 32.5 40.5 24 43C15.5 40.5 9 33 9 23V11L24 5Z"></path>
+                  <circle cx="24" cy="21" r="6"></circle>
+                </svg>
+              </div>
+              <div class="flex-1 text-center pr-6">
+                <p class="font-paper text-label-xs font-bold uppercase tracking-wide text-paper-ink">PEMERINTAH KOTA MAKASSAR</p>
+                <p class="font-paper text-label-xs font-bold uppercase tracking-wide text-paper-ink">DINAS PERHUBUNGAN</p>
+                <p class="font-paper text-label-xs text-paper-ink">Jl. Jenderal Sudirman No. 12</p>
+              </div>
+            </div>
+            <div class="mt-gutter-xs border-t-2 border-paper-ink">
+              <div class="border-t border-paper-ink mt-0.5"></div>
+            </div>
+          </header>
+
+          <!-- Title & Number -->
+          <div class="text-center mt-gutter-md mb-gutter-sm">
+            <h2 class="font-paper text-label-md font-bold uppercase underline underline-offset-2 text-paper-ink">SURAT TUGAS</h2>
+            <p class="font-paper text-body-sm text-paper-ink mt-0.5">
+              Nomor :
+              <span id="mobile-preview-nomor" class="inline-flex items-center px-1 py-0.5 rounded-xs bg-highlight text-on-highlight font-body text-label-xs">[nomor_surat]</span>
+            </p>
+          </div>
+
+          <!-- Intro -->
+          <p class="font-paper text-body-sm text-paper-ink leading-snug mb-gutter-sm">
+            Yang bertanda tangan di bawah ini menugaskan kepada pegawai berikut untuk melaksanakan tugas
+            <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">Pengamanan dan Penertiban Car Free Day</span>
+            dengan rincian:
+          </p>
+
+          <!-- Biodata Table -->
+          <table class="w-full border-collapse mb-gutter-sm" aria-label="Rincian Tugas">
+            <tbody>
+              <tr>
+                <td class="w-24 py-0.5 font-paper text-body-sm text-paper-ink align-top">Nama</td>
+                <td class="w-3 py-0.5 font-paper text-body-sm text-paper-ink align-top">:</td>
+                <td class="py-0.5 font-paper text-body-sm font-bold text-paper-ink align-top">
+                  <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">Andi Saputra</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="w-24 py-0.5 font-paper text-body-sm text-paper-ink align-top">Jabatan</td>
+                <td class="w-3 py-0.5 font-paper text-body-sm text-paper-ink align-top">:</td>
+                <td class="py-0.5 font-paper text-body-sm text-paper-ink align-top">Staf Lapangan</td>
+              </tr>
+              <tr>
+                <td class="w-24 py-0.5 font-paper text-body-sm text-paper-ink align-top">Hari/Tgl</td>
+                <td class="w-3 py-0.5 font-paper text-body-sm text-paper-ink align-top">:</td>
+                <td class="py-0.5 font-paper text-body-sm text-paper-ink align-top">
+                  <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">Minggu, 14 Des 2026</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="w-24 py-0.5 font-paper text-body-sm text-paper-ink align-top">Waktu</td>
+                <td class="w-3 py-0.5 font-paper text-body-sm text-paper-ink align-top">:</td>
+                <td class="py-0.5 font-paper text-body-sm text-paper-ink align-top">
+                  <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">06.00 – 10.00 WITA</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="w-24 py-0.5 font-paper text-body-sm text-paper-ink align-top">Tempat</td>
+                <td class="w-3 py-0.5 font-paper text-body-sm text-paper-ink align-top">:</td>
+                <td class="py-0.5 font-paper text-body-sm text-paper-ink align-top">
+                  <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">Jl. Jenderal Sudirman</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="font-paper text-body-sm text-paper-ink leading-snug">
+            Demikian surat tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab.
+          </p>
+        </div>
+
+        <!-- Signature Block -->
+        <div class="flex justify-end mt-gutter-md">
+          <div class="w-40 text-left font-paper text-body-sm text-paper-ink">
+            <p>Makassar, 12 Des 2026</p>
+            <p class="mt-0.5">
+              <span class="inline-flex items-center px-1 py-0.5 rounded-xs bg-highlight text-on-highlight font-body text-label-xs">[jabatan_pamong]</span>
+            </p>
+            <div class="h-8" aria-hidden="true"></div>
+            <p class="underline underline-offset-2">
+              <span class="inline-flex items-center px-1 py-0.5 rounded-xs bg-highlight text-on-highlight font-body text-label-xs">[nama_pamong]</span>
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- 3. Bottom Action Sheet / Peek Drawer -->
+    <section aria-label="Ringkasan dan Isian Cepat" class="peek-drawer bg-surface border-t border-outline px-gutter-lg pt-gutter-sm pb-gutter-lg sticky bottom-0 z-30 flex flex-col gap-gutter-md">
+      <!-- Drag Handle Pill -->
+      <div class="w-10 h-1 rounded-full bg-outline-strong mx-auto" aria-hidden="true"></div>
+
+      <!-- Summary Row + Actions -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p id="mobile-summary-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">
+            5/8 isian terisi · 3 masih kosong
+          </p>
+          <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 18px;" aria-hidden="true">keyboard_arrow_up</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-lengkapi-isian" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Lengkapi Isian</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface hover:bg-surface-desk font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Unduh PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview of Next Empty Input Field inside Peek Drawer -->
+      <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label for="mobile-input-nomor" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Nomor Surat</label>
+          <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-highlight text-on-highlight">Berikutnya</span>
+        </div>
+        <input id="mobile-input-nomor" type="text" placeholder="mis. 094/12/ST-CFD/2026" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var inputNomor = document.getElementById('mobile-input-nomor');
+      var previewNomor = document.getElementById('mobile-preview-nomor');
+      var summaryText = document.getElementById('mobile-summary-text');
+      var btnLengkapi = document.getElementById('btn-lengkapi-isian');
+
+      if (inputNomor && previewNomor && summaryText) {
+        inputNomor.addEventListener('input', function () {
+          var val = inputNomor.value.trim();
+          if (val) {
+            previewNomor.textContent = val;
+            previewNomor.className = 'inline-flex items-center px-1 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-paper text-body-sm';
+            summaryText.textContent = '6/8 isian terisi · 2 masih kosong';
+          } else {
+            previewNomor.textContent = '[nomor_surat]';
+            previewNomor.className = 'inline-flex items-center px-1 py-0.5 rounded-xs bg-highlight text-on-highlight font-body text-label-xs';
+            summaryText.textContent = '5/8 isian terisi · 3 masih kosong';
+          }
+        });
+      }
+
+      if (btnLengkapi && inputNomor) {
+        btnLengkapi.addEventListener('click', function () {
+          inputNomor.focus();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

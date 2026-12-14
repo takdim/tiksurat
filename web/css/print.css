@@ -1,0 +1,122 @@
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  header#top-bar,
+  #editor-toolbar,
+  #isian-sidebar,
+  #status-pill,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  #workspace-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  .paper-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Strip variable chip styling so it prints as clean plain text */
+  .paper-sheet span[data-var] {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+  }
+
+  /* Hide dashed edit guides on borderless & header-only tables */
+  .paper-sheet table[data-border="none"] td,
+  .paper-sheet table[data-border="none"] th {
+    border: none !important;
+  }
+
+  .paper-sheet table[data-border="header-only"] td,
+  .paper-sheet table[data-border="header-only"] th {
+    border-left: none !important;
+    border-right: none !important;
+  }
+  .paper-sheet table[data-border="header-only"] tr:not(:first-child) td,
+  .paper-sheet table[data-border="header-only"] tr:not(:first-child) th {
+    border-top: none !important;
+    border-bottom: none !important;
+  }
+
+  /* Actual page break on print */
+  .paper-sheet div[data-page-break="true"] {
+    border: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .paper-sheet div[data-page-break="true"]::after {
+    display: none !important;
+  }
+}
+
+/* Standalone /print/:id route styles */
+body.print-mode {
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+body.print-mode .paper-print-root {
+  width: 100%;
+  min-height: auto;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+body.print-mode span[data-var] {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+body.print-mode table[data-border="none"] td,
+body.print-mode table[data-border="none"] th {
+  border: none;
+}
+
+body.print-mode table[data-border="header-only"] td,
+body.print-mode table[data-border="header-only"] th {
+  border-left: none;
+  border-right: none;
+}
+body.print-mode table[data-border="header-only"] tr:not(:first-child) td,
+body.print-mode table[data-border="header-only"] tr:not(:first-child) th {
+  border-top: none;
+  border-bottom: none;
+}
+
+.print-running-header,
+.print-running-footer {
+  font-family: "Inter", sans-serif;
+  font-size: 9pt;
+  color: #475569;
+  text-align: center;
+  margin-bottom: 8pt;
+}
+
+.print-running-footer {
+  margin-top: 12pt;
+  margin-bottom: 0;
+}

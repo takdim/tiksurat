@@ -1,0 +1,26 @@
+{
+  "id": "undangan-rapat-rutin",
+  "name": "Undangan Rapat Rutin",
+  "category": "builtin",
+  "pageSettings": {
+    "paperSize": "a4",
+    "orientation": "portrait",
+    "margins": { "top": 20, "bottom": 20, "left": 25, "right": 25 },
+    "fontFamily": "Times New Roman",
+    "fontSize": 12,
+    "headerText": "",
+    "footerText": "",
+    "showPageNumbers": false
+  },
+  "variables": [
+    { "key": "nomor_surat", "label": "Nomor Surat", "placeholder": "mis. 005/089/Sekret/XII/2026" },
+    { "key": "kepada", "label": "Kepada Yth.", "placeholder": "mis. Seluruh Kepala Bidang" },
+    { "key": "hari_tanggal", "label": "Hari & Tanggal", "placeholder": "mis. Senin, 15 Desember 2026" },
+    { "key": "waktu", "label": "Waktu", "placeholder": "mis. 09.00 WITA – Selesai" },
+    { "key": "tempat", "label": "Tempat", "placeholder": "mis. Ruang Rapat Lt. 2" },
+    { "key": "agenda", "label": "Agenda Rapat", "placeholder": "mis. Evaluasi Kinerja Mingguan" },
+    { "key": "nama_penandatangan", "label": "Nama Penandatangan", "placeholder": "mis. Drs. H. Ahmad Fauzi, M.Si" }
+  ],
+  "html": "<table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 72px; vertical-align: middle; text-align: center;\"><p><strong>[LOGO]</strong></p></td><td style=\"vertical-align: middle; text-align: center;\"><p style=\"font-size: 14pt;\"><strong>PEMERINTAH KOTA MAKASSAR</strong></p><p style=\"font-size: 15pt;\"><strong>SEKRETARIAT DAERAH</strong></p><p style=\"font-size: 10pt;\">Jl. Ahmad Yani No. 2, Makassar</p></td></tr></tbody></table><hr data-block=\"kop-divider\" /><p style=\"text-align: center; font-size: 14pt;\"><strong><u>SURAT UNDANGAN</u></strong></p><p style=\"text-align: center;\">Nomor : <span data-var=\"nomor_surat\" data-empty-label=\"[nomor_surat]\">[nomor_surat]</span></p><p>Kepada Yth.<br /><strong><span data-var=\"kepada\" data-empty-label=\"[kepada]\">[kepada]</span></strong><br />di Tempat</p><p>Dengan hormat, bersama ini kami mengundang Bapak/Ibu untuk menghadiri rapat yang akan dilaksanakan pada:</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 150px;\"><p>Hari / Tanggal</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"hari_tanggal\" data-empty-label=\"[hari_tanggal]\">[hari_tanggal]</span></p></td></tr><tr><td style=\"width: 150px;\"><p>Waktu</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"waktu\" data-empty-label=\"[waktu]\">[waktu]</span></p></td></tr><tr><td style=\"width: 150px;\"><p>Tempat</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"tempat\" data-empty-label=\"[tempat]\">[tempat]</span></p></td></tr><tr><td style=\"width: 150px;\"><p>Agenda</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"agenda\" data-empty-label=\"[agenda]\">[agenda]</span></p></td></tr></tbody></table><p>Demikian undangan ini disampaikan. Atas perhatian dan kehadirannya diucapkan terima kasih.</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 55%;\"><p></p></td><td style=\"width: 45%;\"><p>Makassar, <span data-var=\"hari_tanggal\" data-empty-label=\"[hari_tanggal]\">[hari_tanggal]</span></p><p>Sekretaris Daerah</p><p><br /></p><p><br /></p><p><strong><u><span data-var=\"nama_penandatangan\" data-empty-label=\"[nama_penandatangan]\">[nama_penandatangan]</span></u></strong></p></td></tr></tbody></table>",
+  "updatedAt": "2026-12-07T00:00:00.000Z"
+}

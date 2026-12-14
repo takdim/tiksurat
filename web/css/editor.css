@@ -1,0 +1,270 @@
+:root {
+  --color-primary: #0F766E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E6F4F1;
+  --color-on-primary-container: #003733;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-desk: #F1F5F9;
+  --color-on-surface-muted: #475569;
+  --color-surface-subtle: #F8FAFC;
+  --color-outline: #E2E8F0;
+  --color-outline-strong: #CBD5E1;
+  --color-success: #15803D;
+  --color-error: #DC2626;
+  --color-error-container: #FEE2E2;
+  --color-highlight: #FEF08A;
+
+  --paper-width: 210mm;
+  --paper-height: 297mm;
+  --margin-top: 20mm;
+  --margin-right: 25mm;
+  --margin-bottom: 20mm;
+  --margin-left: 25mm;
+  --paper-font: "Times New Roman", "Tinos", serif;
+  --paper-font-size: 12pt;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--color-surface-desk);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Paper Sheet */
+.paper-sheet {
+  width: var(--paper-width);
+  min-height: var(--paper-height);
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--paper-font);
+  font-size: var(--paper-font-size);
+  line-height: 1.4;
+  padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .paper-sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 20px 18px;
+  }
+}
+
+.paper-sheet .ProseMirror,
+.paper-sheet .editor-fallback {
+  outline: none;
+  min-height: calc(var(--paper-height) - var(--margin-top) - var(--margin-bottom) - 10mm);
+}
+
+.paper-sheet p {
+  margin: 0 0 6pt 0;
+}
+
+.paper-sheet h1 {
+  font-size: 1.45em;
+  font-weight: 700;
+  margin: 0 0 8pt 0;
+}
+
+.paper-sheet h2 {
+  font-size: 1.25em;
+  font-weight: 700;
+  margin: 0 0 6pt 0;
+}
+
+.paper-sheet h3 {
+  font-size: 1.1em;
+  font-weight: 700;
+  margin: 0 0 6pt 0;
+}
+
+.paper-sheet ul,
+.paper-sheet ol {
+  margin: 0 0 8pt 0;
+  padding-left: 22pt;
+}
+
+.paper-sheet img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Double horizontal divider for Kop Surat */
+.paper-sheet hr[data-block="kop-divider"] {
+  border: none;
+  border-top: 2.5px solid #000000;
+  border-bottom: 1px solid #000000;
+  height: 4px;
+  margin: 6pt 0 12pt 0;
+  background: transparent;
+}
+
+.paper-sheet hr:not([data-block="kop-divider"]) {
+  border: none;
+  border-top: 1px solid #94a3b8;
+  margin: 10pt 0;
+}
+
+/* Page break indicator in editor */
+.paper-sheet div[data-page-break="true"] {
+  border-top: 2px dashed #0F766E;
+  margin: 16pt 0;
+  position: relative;
+  height: 1px;
+}
+
+.paper-sheet div[data-page-break="true"]::after {
+  content: "Pemisah Halaman";
+  position: absolute;
+  right: 0;
+  top: -10px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  background: #E6F4F1;
+  color: #003733;
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+/* Variable Inline Chip */
+.paper-sheet span[data-var] {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.paper-sheet span[data-var][data-filled="true"] {
+  background: rgba(230, 244, 241, 0.65);
+}
+
+.paper-sheet span[data-var]:hover {
+  outline: 1px solid var(--color-primary);
+}
+
+/* Tables & 4 data-border modes */
+.paper-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6pt 0 10pt 0;
+  table-layout: auto;
+}
+
+.paper-sheet td,
+.paper-sheet th {
+  padding: 3pt 6pt;
+  vertical-align: top;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.paper-sheet td p,
+.paper-sheet th p {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.paper-sheet table:not([data-border]) td,
+.paper-sheet table:not([data-border]) th,
+.paper-sheet table[data-border="full"] td,
+.paper-sheet table[data-border="full"] th {
+  border: 1px solid #000000;
+}
+
+/* Mode: none (subtle dotted guide in editor, invisible on print) */
+.paper-sheet table[data-border="none"] td,
+.paper-sheet table[data-border="none"] th {
+  border: 1px dotted #e2e8f0;
+}
+
+/* Layout tables (Kop Surat, Blok Tanda Tangan): clean paper look, subtle guide only on hover */
+.paper-sheet table[data-layout="true"] td,
+.paper-sheet table[data-layout="true"] th {
+  border: 1px solid transparent;
+}
+
+.paper-sheet table[data-layout="true"]:hover td,
+.paper-sheet table[data-layout="true"]:hover th {
+  border: 1px dotted #e2e8f0;
+}
+
+/* Mode: header-only */
+.paper-sheet table[data-border="header-only"] td,
+.paper-sheet table[data-border="header-only"] th {
+  border: 1px dashed #e2e8f0;
+}
+.paper-sheet table[data-border="header-only"] tr:first-child td,
+.paper-sheet table[data-border="header-only"] tr:first-child th {
+  border-top: 1px solid #000000;
+  border-bottom: 1.5px solid #000000;
+}
+
+/* Mode: horizontal */
+.paper-sheet table[data-border="horizontal"] td,
+.paper-sheet table[data-border="horizontal"] th {
+  border: none;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+}
+
+.paper-sheet .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 118, 110, 0.12);
+  pointer-events: none;
+}
+
+/* Toolbar active state */
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-on-surface-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.tb-btn:hover {
+  background: var(--color-surface-desk);
+  color: var(--color-on-surface);
+}
+
+.tb-btn.is-active {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: var(--color-primary);
+}

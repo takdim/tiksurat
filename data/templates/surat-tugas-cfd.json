@@ -1,0 +1,29 @@
+{
+  "id": "surat-tugas-cfd",
+  "name": "Surat Tugas CFD",
+  "category": "custom",
+  "badge": "AI",
+  "pageSettings": {
+    "paperSize": "a4",
+    "orientation": "portrait",
+    "margins": { "top": 20, "bottom": 20, "left": 25, "right": 25 },
+    "fontFamily": "Times New Roman",
+    "fontSize": 12,
+    "headerText": "",
+    "footerText": "",
+    "showPageNumbers": false
+  },
+  "variables": [
+    { "key": "nomor_surat", "label": "Nomor Surat", "placeholder": "mis. 800/142/Dishub/XII/2026" },
+    { "key": "perihal", "label": "Perihal", "placeholder": "mis. Pengamanan dan Penertiban Car Free Day" },
+    { "key": "nama_petugas", "label": "Nama Petugas", "placeholder": "mis. Andi Saputra & Budi Santoso" },
+    { "key": "jabatan_petugas", "label": "Jabatan Petugas", "placeholder": "mis. Staf Lapangan" },
+    { "key": "hari_tanggal", "label": "Hari & Tanggal", "placeholder": "mis. Minggu, 14 Desember 2026" },
+    { "key": "waktu", "label": "Waktu", "placeholder": "mis. 06.00 – 10.00 WITA" },
+    { "key": "tempat_tugas", "label": "Tempat Tugas", "placeholder": "mis. Jl. Jenderal Sudirman" },
+    { "key": "jabatan_pamong", "label": "Jabatan Pamong", "placeholder": "mis. Kepala Dinas Perhubungan" },
+    { "key": "nama_pamong", "label": "Nama Pamong", "placeholder": "mis. Drs. H. Ahmad Fauzi, M.Si" }
+  ],
+  "html": "<table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 72px; vertical-align: middle; text-align: center;\"><p><strong>[LOGO]</strong></p></td><td style=\"vertical-align: middle; text-align: center;\"><p style=\"font-size: 14pt;\"><strong>PEMERINTAH KOTA MAKASSAR</strong></p><p style=\"font-size: 15pt;\"><strong>DINAS PERHUBUNGAN</strong></p><p style=\"font-size: 10pt;\">Jl. Jenderal Sudirman No. 12, Makassar</p></td></tr></tbody></table><hr data-block=\"kop-divider\" /><p style=\"text-align: center; font-size: 14pt;\"><strong><u>SURAT TUGAS</u></strong></p><p style=\"text-align: center;\">Nomor : <span data-var=\"nomor_surat\" data-empty-label=\"[nomor_surat]\">[nomor_surat]</span></p><p>Yang bertanda tangan di bawah ini menugaskan kepada pegawai yang namanya tercantum di bawah ini untuk melaksanakan tugas <span data-var=\"perihal\" data-empty-label=\"[perihal]\">[perihal]</span> dengan ketentuan sebagai berikut:</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 150px; vertical-align: top;\"><p>Nama</p></td><td style=\"width: 20px; vertical-align: top; text-align: center;\"><p>:</p></td><td style=\"vertical-align: top;\"><p><strong><span data-var=\"nama_petugas\" data-empty-label=\"[nama_petugas]\">[nama_petugas]</span></strong></p></td></tr><tr><td style=\"width: 150px; vertical-align: top;\"><p>Jabatan</p></td><td style=\"width: 20px; vertical-align: top; text-align: center;\"><p>:</p></td><td style=\"vertical-align: top;\"><p><span data-var=\"jabatan_petugas\" data-empty-label=\"[jabatan_petugas]\">[jabatan_petugas]</span></p></td></tr><tr><td style=\"width: 150px; vertical-align: top;\"><p>Hari/Tanggal</p></td><td style=\"width: 20px; vertical-align: top; text-align: center;\"><p>:</p></td><td style=\"vertical-align: top;\"><p><span data-var=\"hari_tanggal\" data-empty-label=\"[hari_tanggal]\">[hari_tanggal]</span></p></td></tr><tr><td style=\"width: 150px; vertical-align: top;\"><p>Waktu</p></td><td style=\"width: 20px; vertical-align: top; text-align: center;\"><p>:</p></td><td style=\"vertical-align: top;\"><p><span data-var=\"waktu\" data-empty-label=\"[waktu]\">[waktu]</span></p></td></tr><tr><td style=\"width: 150px; vertical-align: top;\"><p>Tempat</p></td><td style=\"width: 20px; vertical-align: top; text-align: center;\"><p>:</p></td><td style=\"vertical-align: top;\"><p><span data-var=\"tempat_tugas\" data-empty-label=\"[tempat_tugas]\">[tempat_tugas]</span></p></td></tr></tbody></table><p>Demikian surat tugas ini dibuat untuk dilaksanakan dengan sebaik-baiknya dan penuh tanggung jawab.</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 55%;\"><p></p></td><td style=\"width: 45%;\"><p>Makassar, <span data-var=\"hari_tanggal\" data-empty-label=\"[hari_tanggal]\">[hari_tanggal]</span></p><p><span data-var=\"jabatan_pamong\" data-empty-label=\"[jabatan_pamong]\">[jabatan_pamong]</span></p><p><br /></p><p><br /></p><p><strong><u><span data-var=\"nama_pamong\" data-empty-label=\"[nama_pamong]\">[nama_pamong]</span></u></strong></p></td></tr></tbody></table>",
+  "updatedAt": "2026-12-07T00:00:00.000Z"
+}

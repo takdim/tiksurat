@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikSurat — Editor Surat Resmi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F766E',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#E6F4F1',
+            'on-primary-container': '#003733',
+            'surface': '#FFFFFF',
+            'on-surface': '#0F172A',
+            'surface-desk': '#F1F5F9',
+            'on-surface-muted': '#475569',
+            'surface-subtle': '#F8FAFC',
+            'outline': '#E2E8F0',
+            'outline-strong': '#CBD5E1',
+            'success': '#15803D',
+            'error': '#DC2626',
+            'error-container': '#FEE2E2',
+            'highlight': '#FEF08A',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            paper: ['"Tinos"', '"Times New Roman"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/editor.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" />
+  <style id="dynamic-page-style"></style>
+</head>
+<body class="bg-surface-desk text-on-surface font-sans antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- ZONE 1: Top Application Bar -->
+    <header id="top-bar" class="bg-surface border-b border-outline px-4 py-2 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" title="TikSurat">
+          <span class="material-symbols-outlined" style="font-size: 18px;">description</span>
+        </div>
+
+        <input id="doc-title-input" type="text" value="Surat Baru" aria-label="Judul Dokumen"
+          class="font-semibold text-[15px] text-on-surface bg-transparent border border-transparent hover:border-outline focus:border-primary focus:bg-surface focus:outline-none rounded-md px-2 py-1 w-56 sm:w-64 truncate" />
+
+        <nav aria-label="Menu Dokumen" class="hidden md:flex items-center gap-1 relative">
+          <!-- File Menu -->
+          <div class="relative">
+            <button id="file-menu-btn" type="button" class="px-2.5 py-1.5 rounded-md text-[13px] font-medium text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+              File
+            </button>
+            <div id="file-dropdown" class="hidden absolute left-0 top-full mt-1.5 w-56 bg-surface border border-outline rounded-lg shadow-lg z-40 py-1">
+              <button data-action="new-doc" type="button" class="w-full text-left px-3 py-2 text-[13px] hover:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">note_add</span>
+                Dokumen Baru
+              </button>
+              <button data-action="save-draft" type="button" class="w-full text-left px-3 py-2 text-[13px] hover:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">save</span>
+                Simpan Draf Online
+              </button>
+              <button data-action="save-template" type="button" class="w-full text-left px-3 py-2 text-[13px] hover:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">bookmark_add</span>
+                Simpan sebagai Templat
+              </button>
+              <label class="w-full text-left px-3 py-2 text-[13px] hover:bg-surface-subtle flex items-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">upload_file</span>
+                Impor HTML
+                <input id="import-html-input" type="file" accept=".html,.htm,.txt" class="hidden" />
+              </label>
+              <div class="border-t border-outline my-1"></div>
+              <button data-action="print-pdf" type="button" class="w-full text-left px-3 py-2 text-[13px] hover:bg-surface-subtle flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">print</span>
+                Cetak / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Templat Dropdown -->
+          <div class="relative">
+            <button id="templat-menu-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[13px] font-medium text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+              <span>Templat</span>
+              <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+            </button>
+            <div id="templat-dropdown" class="hidden absolute left-0 top-full mt-1.5 w-[340px] bg-surface border border-outline rounded-lg shadow-xl z-40 flex flex-col overflow-hidden">
+              <div class="p-3 border-b border-outline">
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-on-surface-muted absolute left-2.5 pointer-events-none" style="font-size: 17px;">search</span>
+                  <input id="templat-search" type="search" placeholder="Cari templat..." class="w-full pl-8 pr-3 py-1.5 rounded-md bg-surface-subtle border border-outline text-[12px] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+                </div>
+              </div>
+              <div id="templat-list-container" class="max-h-80 overflow-y-auto p-2 flex flex-col gap-3"></div>
+              <div class="p-2 border-t border-outline bg-surface-subtle">
+                <button id="dropdown-save-template-btn" type="button" class="w-full px-3 py-2 rounded-md bg-surface border border-outline hover:border-primary text-primary text-[12px] font-medium">
+                  + Simpan dokumen ini sebagai Templat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengaturan Halaman -->
+          <button id="page-setup-btn" type="button" class="px-2.5 py-1.5 rounded-md text-[13px] font-medium text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+            Pengaturan Halaman
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="save-status-badge" class="hidden sm:inline-block text-[11px] text-on-surface-muted mr-1"></span>
+        <button id="toggle-isian-btn" aria-pressed="true" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary text-[13px] font-medium">
+          <span class="material-symbols-outlined" style="font-size: 16px;">fact_check</span>
+          <span id="isian-pill-label" class="tabular-nums">Isian (0/0)</span>
+        </button>
+
+        <button id="print-pdf-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-on-primary text-[13px] font-medium hover:opacity-95">
+          <span class="material-symbols-outlined" style="font-size: 18px;">print</span>
+          <span>Cetak / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ZONE 2: Formatting Toolbar -->
+    <div id="editor-toolbar" class="bg-surface border-b border-outline z-20" role="toolbar" aria-label="Bilah Alat Pemformatan">
+      <!-- Row 1 -->
+      <div class="flex items-center flex-wrap gap-1 px-4 py-1.5">
+        <button data-cmd="undo" type="button" class="tb-btn" title="Urungkan"><span class="material-symbols-outlined" style="font-size: 17px;">undo</span></button>
+        <button data-cmd="redo" type="button" class="tb-btn" title="Ulangi"><span class="material-symbols-outlined" style="font-size: 17px;">redo</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <select id="heading-select" aria-label="Gaya Teks" class="h-7 py-0 pl-2 pr-7 leading-[26px] rounded-md border border-outline bg-surface text-[12px] font-medium focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <option value="paragraph">Teks normal</option>
+          <option value="h1">Judul 1</option>
+          <option value="h2">Judul 2</option>
+          <option value="h3">Judul 3</option>
+        </select>
+
+        <select id="font-family-select" aria-label="Jenis Huruf" class="h-7 py-0 pl-2 pr-7 leading-[26px] rounded-md border border-outline bg-surface text-[12px] font-medium focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Arial">Arial</option>
+          <option value="Calibri">Calibri</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Courier New">Courier New</option>
+        </select>
+
+        <div class="inline-flex items-center border border-outline rounded-md h-7 bg-surface">
+          <button id="font-dec-btn" type="button" class="w-6 h-full text-on-surface-muted hover:bg-surface-desk text-[12px]" title="Perkecil">−</button>
+          <span id="font-size-display" class="px-2 text-[12px] tabular-nums border-x border-outline">12</span>
+          <button id="font-inc-btn" type="button" class="w-6 h-full text-on-surface-muted hover:bg-surface-desk text-[12px]" title="Perbesar">+</button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <button data-cmd="bold" type="button" class="tb-btn font-bold" title="Tebal">B</button>
+        <button data-cmd="italic" type="button" class="tb-btn italic font-paper" title="Miring">I</button>
+        <button data-cmd="underline" type="button" class="tb-btn underline" title="Garis bawah">U</button>
+        <button data-cmd="strike" type="button" class="tb-btn line-through" title="Coret">S</button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <label class="tb-btn relative cursor-pointer" title="Warna teks">
+          <span class="font-bold leading-none">A</span>
+          <input id="text-color-input" type="color" value="#000000" class="sr-only" />
+        </label>
+        <button data-cmd="highlight" type="button" class="tb-btn" title="Sorotan kuning">
+          <span class="material-symbols-outlined" style="font-size: 16px;">ink_highlighter</span>
+        </button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <button data-align="left" type="button" class="tb-btn" title="Rata kiri"><span class="material-symbols-outlined" style="font-size: 17px;">format_align_left</span></button>
+        <button data-align="center" type="button" class="tb-btn" title="Rata tengah"><span class="material-symbols-outlined" style="font-size: 17px;">format_align_center</span></button>
+        <button data-align="right" type="button" class="tb-btn" title="Rata kanan"><span class="material-symbols-outlined" style="font-size: 17px;">format_align_right</span></button>
+        <button data-align="justify" type="button" class="tb-btn" title="Rata kiri kanan"><span class="material-symbols-outlined" style="font-size: 17px;">format_align_justify</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <select id="line-height-select" aria-label="Spasi Baris" class="h-7 py-0 pl-2 pr-6 leading-[26px] rounded-md border border-outline bg-surface text-[12px] tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" title="Spasi baris">
+          <option value="1">1.0</option>
+          <option value="1.15" selected>1.15</option>
+          <option value="1.5">1.5</option>
+          <option value="2">2.0</option>
+        </select>
+
+        <button data-cmd="bulletList" type="button" class="tb-btn" title="Daftar poin"><span class="material-symbols-outlined" style="font-size: 17px;">format_list_bulleted</span></button>
+        <button data-cmd="orderedList" type="button" class="tb-btn" title="Daftar bernomor"><span class="material-symbols-outlined" style="font-size: 17px;">format_list_numbered</span></button>
+        <button data-cmd="hr" type="button" class="tb-btn" title="Garis horizontal"><span class="material-symbols-outlined" style="font-size: 17px;">horizontal_rule</span></button>
+        <button data-cmd="pageBreak" type="button" class="tb-btn" title="Pemisah halaman"><span class="material-symbols-outlined" style="font-size: 17px;">insert_page_break</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <!-- Table Grid Picker -->
+        <div class="relative">
+          <button id="insert-table-btn" type="button" class="tb-btn" title="Sisipkan tabel">
+            <span class="material-symbols-outlined" style="font-size: 17px;">table_chart</span>
+          </button>
+          <div id="table-grid-picker" class="hidden absolute left-0 top-full mt-1 p-2.5 bg-surface border border-outline rounded-lg shadow-lg z-40 w-52">
+            <div id="table-grid-cells" class="grid grid-cols-8 gap-1"></div>
+            <p id="table-grid-label" class="text-[11px] text-on-surface-muted text-center mt-2">Pilih ukuran tabel</p>
+          </div>
+        </div>
+
+        <!-- Image Upload -->
+        <label class="tb-btn cursor-pointer" title="Sisipkan gambar">
+          <span class="material-symbols-outlined" style="font-size: 17px;">image</span>
+          <input id="insert-image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+        </label>
+
+        <!-- Insert Variable -->
+        <button id="insert-var-btn" type="button" class="tb-btn bg-primary-container text-on-primary-container px-2" title="Sisipkan variabel">
+          { }
+        </button>
+      </div>
+
+      <!-- Row 2: Blocks & Clear Formatting -->
+      <div class="flex items-center justify-between gap-3 px-4 py-1 border-t border-outline">
+        <div class="flex items-center gap-2 relative">
+          <button id="blocks-menu-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[12px] font-medium text-on-surface hover:bg-surface-desk">
+            <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">grid_view</span>
+            <span>Blok &amp; Kop Surat</span>
+            <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;">expand_more</span>
+          </button>
+          <div id="blocks-dropdown" class="hidden absolute left-0 top-full mt-1 w-72 bg-surface border border-outline rounded-lg shadow-xl z-40 py-1.5"></div>
+
+          <div class="w-px h-4 bg-outline"></div>
+
+          <button data-cmd="clearFormat" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[12px] font-medium text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 16px;">format_clear</span>
+            <span>Hapus Format (Tx)</span>
+          </button>
+        </div>
+
+        <button id="quick-save-template-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[12px] font-medium text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 16px;">bookmark_add</span>
+          <span>Simpan jadi Templat</span>
+        </button>
+      </div>
+
+      <!-- Row 3: Contextual Table Toolbar (auto-shown when cursor is inside a table) -->
+      <div id="table-context-bar" class="hidden bg-surface-subtle border-t border-outline px-4 py-1 flex items-center flex-wrap gap-1" role="group" aria-label="Alat Kontekstual Tabel">
+        <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[11px] font-semibold mr-1">Tabel</span>
+
+        <button data-tcmd="addRowBefore" type="button" class="tb-btn" title="Sisipkan baris di atas"><span class="material-symbols-outlined" style="font-size: 17px;">add_row_above</span></button>
+        <button data-tcmd="addRowAfter" type="button" class="tb-btn" title="Sisipkan baris di bawah"><span class="material-symbols-outlined" style="font-size: 17px;">add_row_below</span></button>
+        <button data-tcmd="addColumnBefore" type="button" class="tb-btn" title="Sisipkan kolom di kiri"><span class="material-symbols-outlined" style="font-size: 17px;">add_column_left</span></button>
+        <button data-tcmd="addColumnAfter" type="button" class="tb-btn" title="Sisipkan kolom di kanan"><span class="material-symbols-outlined" style="font-size: 17px;">add_column_right</span></button>
+        <button data-tcmd="deleteRow" type="button" class="tb-btn" title="Hapus baris"><span class="material-symbols-outlined" style="font-size: 17px;">playlist_remove</span></button>
+        <button data-tcmd="deleteColumn" type="button" class="tb-btn" title="Hapus kolom"><span class="material-symbols-outlined" style="font-size: 17px;">view_column</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <button data-tcmd="mergeCells" type="button" class="tb-btn" title="Gabungkan sel"><span class="material-symbols-outlined" style="font-size: 17px;">cell_merge</span></button>
+        <button data-tcmd="splitCell" type="button" class="tb-btn" title="Pisahkan sel"><span class="material-symbols-outlined" style="font-size: 17px;">splitscreen</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <!-- 4 Border Modes -->
+        <button data-border-mode="full" type="button" class="tb-btn" title="Garis Penuh"><span class="material-symbols-outlined" style="font-size: 17px;">border_all</span></button>
+        <button data-border-mode="none" type="button" class="tb-btn gap-1 px-2" title="Tanpa Garis">
+          <span class="material-symbols-outlined" style="font-size: 15px;">border_clear</span>
+          <span>Tanpa Garis</span>
+        </button>
+        <button data-border-mode="header-only" type="button" class="tb-btn" title="Garis Header Saja"><span class="material-symbols-outlined" style="font-size: 17px;">border_top</span></button>
+        <button data-border-mode="horizontal" type="button" class="tb-btn" title="Garis Horizontal"><span class="material-symbols-outlined" style="font-size: 17px;">border_horizontal</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <!-- Vertical Align -->
+        <button data-valign="top" type="button" class="tb-btn" title="Rata Atas"><span class="material-symbols-outlined" style="font-size: 17px;">vertical_align_top</span></button>
+        <button data-valign="middle" type="button" class="tb-btn" title="Rata Tengah"><span class="material-symbols-outlined" style="font-size: 17px;">vertical_align_center</span></button>
+        <button data-valign="bottom" type="button" class="tb-btn" title="Rata Bawah"><span class="material-symbols-outlined" style="font-size: 17px;">vertical_align_bottom</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <!-- Cell Fill -->
+        <label class="tb-btn cursor-pointer" title="Warna latar sel">
+          <span class="material-symbols-outlined" style="font-size: 17px;">format_color_fill</span>
+          <input id="cell-bg-input" type="color" value="#F8FAFC" class="sr-only" />
+        </label>
+        <button data-tcmd="clearCellBg" type="button" class="tb-btn" title="Hapus warna latar"><span class="material-symbols-outlined" style="font-size: 17px;">format_color_reset</span></button>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <!-- Column Width (mm) -->
+        <label class="inline-flex items-center gap-1 px-2 h-7 rounded-md bg-surface border border-outline text-[12px]">
+          <span class="text-on-surface-muted">Lebar:</span>
+          <input id="col-width-input" type="text" placeholder="auto" class="w-12 p-0 border-0 bg-transparent text-[12px] focus:ring-0 focus:outline-none tabular-nums" />
+          <span class="text-on-surface-muted">mm</span>
+        </label>
+
+        <div class="w-px h-5 bg-outline mx-1"></div>
+
+        <button data-tcmd="deleteTable" type="button" class="tb-btn text-error hover:bg-error-container" title="Hapus tabel">
+          <span class="material-symbols-outlined" style="font-size: 17px;">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Body -->
+    <div class="flex-1 flex min-h-0 relative">
+
+      <!-- ZONE 3: Center Document Canvas -->
+      <main id="workspace-main" class="flex-1 bg-surface-desk overflow-y-auto px-4 sm:px-6 py-8 flex flex-col items-center relative">
+        <article id="paper-sheet" aria-label="Lembar Surat" class="paper-sheet">
+          <div id="editor-mount"></div>
+        </article>
+
+        <!-- Bottom-Left Floating Pill Status Bar -->
+        <div id="status-pill" class="sticky bottom-4 self-start mt-4 z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-outline shadow-sm text-[12px] font-medium text-on-surface-muted tabular-nums">
+            <span id="status-text">1 halaman · A4 · 0 kata</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- ZONE 4: Right Collapsible Sidebar ("Isian", 320px) -->
+      <aside id="isian-sidebar" aria-label="Panel Isian Variabel" class="w-80 bg-surface border-l border-outline flex flex-col shrink-0">
+        <div class="px-4 py-3 border-b border-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[14px] font-semibold text-on-surface">Isian</h2>
+            <span id="isian-badge-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums">
+              0/0 terisi
+            </span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="add-isian-btn" type="button" title="Tambah isian baru" class="tb-btn">
+              <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+            </button>
+            <button id="clear-isian-btn" type="button" title="Kosongkan semua nilai isian" class="tb-btn">
+              <span class="material-symbols-outlined" style="font-size: 17px;">ink_eraser</span>
+            </button>
+            <button id="close-isian-btn" type="button" title="Tutup panel Isian" class="tb-btn">
+              <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="isian-fields-list" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL: Pengaturan Halaman -->
+  <div id="page-setup-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-on-surface/25 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-[480px] bg-surface border border-outline rounded-xl shadow-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[15px] font-semibold text-on-surface">Pengaturan Halaman</h2>
+        <button id="close-page-setup-btn" type="button" class="tb-btn"><span class="material-symbols-outlined" style="font-size: 20px;">close</span></button>
+      </div>
+
+      <form id="page-setup-form" class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-on-surface">Ukuran Kertas</span>
+            <select id="ps-paper-size" class="px-3 py-2 rounded-md border border-outline text-[13px] focus:border-primary focus:outline-none">
+              <option value="a4">A4 (210 × 297 mm)</option>
+              <option value="f4">F4 / Folio (215 × 330 mm)</option>
+              <option value="letter">Letter (216 × 279 mm)</option>
+            </select>
+          </label>
+          <div class="flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-on-surface">Orientasi</span>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-surface-desk border border-outline">
+              <button id="ps-orient-portrait" type="button" data-orient="portrait" class="py-1.5 rounded text-[12px] font-medium bg-primary text-on-primary">Potret</button>
+              <button id="ps-orient-landscape" type="button" data-orient="landscape" class="py-1.5 rounded text-[12px] font-medium text-on-surface-muted">Lanskap</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[12px] font-medium text-on-surface">Margin (mm)</span>
+          <div class="grid grid-cols-4 gap-2">
+            <label class="flex flex-col gap-1"><span class="text-[11px] text-on-surface-muted">Atas</span><input id="ps-margin-top" type="number" min="0" max="100" class="px-2 py-1.5 rounded-md border border-outline text-[13px] tabular-nums" /></label>
+            <label class="flex flex-col gap-1"><span class="text-[11px] text-on-surface-muted">Bawah</span><input id="ps-margin-bottom" type="number" min="0" max="100" class="px-2 py-1.5 rounded-md border border-outline text-[13px] tabular-nums" /></label>
+            <label class="flex flex-col gap-1"><span class="text-[11px] text-on-surface-muted">Kiri</span><input id="ps-margin-left" type="number" min="0" max="100" class="px-2 py-1.5 rounded-md border border-outline text-[13px] tabular-nums" /></label>
+            <label class="flex flex-col gap-1"><span class="text-[11px] text-on-surface-muted">Kanan</span><input id="ps-margin-right" type="number" min="0" max="100" class="px-2 py-1.5 rounded-md border border-outline text-[13px] tabular-nums" /></label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-on-surface">Font Default</span>
+            <select id="ps-font-family" class="px-3 py-2 rounded-md border border-outline text-[13px]">
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Arial">Arial</option>
+              <option value="Calibri">Calibri</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Courier New">Courier New</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-on-surface">Ukuran Default (pt)</span>
+            <input id="ps-font-size" type="number" min="8" max="24" class="px-3 py-2 rounded-md border border-outline text-[13px] tabular-nums" />
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="text-[12px] font-medium text-on-surface">Header (opsional)</span>
+          <input id="ps-header-text" type="text" placeholder="(kosong)" class="px-3 py-2 rounded-md border border-outline text-[13px]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[12px] font-medium text-on-surface">Footer (opsional)</span>
+          <input id="ps-footer-text" type="text" placeholder="(kosong)" class="px-3 py-2 rounded-md border border-outline text-[13px]" />
+        </label>
+
+        <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
+          <input id="ps-page-numbers" type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary" />
+          <span>Tampilkan nomor halaman</span>
+        </label>
+      </form>
+
+      <div class="pt-4 border-t border-outline flex justify-end gap-2">
+        <button id="cancel-page-setup-btn" type="button" class="px-4 py-2 rounded-md text-[13px] font-medium text-on-surface-muted hover:bg-surface-desk">Batal</button>
+        <button id="apply-page-setup-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary text-[13px] font-medium hover:opacity-95">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Tambah Variabel -->
+  <div id="add-var-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-on-surface/25 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-sm bg-surface border border-outline rounded-xl shadow-2xl p-5 flex flex-col gap-4">
+      <h2 class="text-[15px] font-semibold">Sisipkan / Tambah Variabel</h2>
+      <label class="flex flex-col gap-1">
+        <span class="text-[12px] font-medium">Nama Variabel (mis. nama_petugas)</span>
+        <input id="new-var-key" type="text" placeholder="nama_petugas" class="px-3 py-2 rounded-md border border-outline text-[13px]" />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-[12px] font-medium">Contoh / Placeholder</span>
+        <input id="new-var-placeholder" type="text" placeholder="mis. Andi Saputra" class="px-3 py-2 rounded-md border border-outline text-[13px]" />
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-add-var-btn" type="button" class="px-3 py-1.5 rounded-md text-[13px] text-on-surface-muted hover:bg-surface-desk">Batal</button>
+        <button id="confirm-add-var-btn" type="button" class="px-4 py-1.5 rounded-md bg-primary text-on-primary text-[13px] font-medium">Sisipkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Simpan Templat -->
+  <div id="save-tpl-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-on-surface/25 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-sm bg-surface border border-outline rounded-xl shadow-2xl p-5 flex flex-col gap-4">
+      <h2 class="text-[15px] font-semibold">Simpan sebagai Templat</h2>
+      <p class="text-[12px] text-on-surface-muted">Nilai variabel yang sudah terisi akan dikosongkan otomatis di master templat.</p>
+      <label class="flex flex-col gap-1">
+        <span class="text-[12px] font-medium">Nama Templat</span>
+        <input id="save-tpl-name" type="text" placeholder="mis. Surat Tugas CFD" class="px-3 py-2 rounded-md border border-outline text-[13px]" />
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-save-tpl-btn" type="button" class="px-3 py-1.5 rounded-md text-[13px] text-on-surface-muted hover:bg-surface-desk">Batal</button>
+        <button id="confirm-save-tpl-btn" type="button" class="px-4 py-1.5 rounded-md bg-primary text-on-primary text-[13px] font-medium">Simpan Templat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Admin PIN Gate (hanya muncul jika ADMIN_PIN aktif & belum login) -->
+  <div id="pin-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xs bg-surface border border-outline rounded-xl shadow-2xl p-6 flex flex-col gap-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">lock</span>
+        <h2 class="text-[15px] font-semibold">Masukkan PIN Admin</h2>
+      </div>
+      <input id="pin-input" type="password" placeholder="PIN..." class="px-3 py-2 rounded-md border border-outline text-[14px]" />
+      <p id="pin-error" class="hidden text-[12px] text-error"></p>
+      <button id="pin-submit-btn" type="button" class="w-full py-2 rounded-md bg-primary text-on-primary text-[13px] font-medium">Masuk</button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

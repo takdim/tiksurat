@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan Halaman | DIGIDES Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003733',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-desk': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'surface-subtle': '#F8FAFC',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'highlight': '#FEF08A',
+        'on-highlight': '#0F172A',
+        'paper-ink': '#000000',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'paper': ['"Tinos"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'paper-header': ['16px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-title': ['15px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'paper-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .a4-paper {
+      aspect-ratio: 210 / 297;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-surface-desk text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Editor Shell (softly visible behind backdrop) -->
+    <header class="bg-surface border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined" style="font-size: 18px;">description</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Surat Tugas CFD — Minggu Ini</span>
+          <nav aria-label="Menu Dokumen" class="hidden md:flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-muted">File</span>
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-muted">
+              Templat
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">expand_more</span>
+            </span>
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">Pengaturan Halaman</span>
+          </nav>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md tabular-nums">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="label-md">Isian (3/8)</span>
+        </span>
+        <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">print</span>
+          <span data-design-text-token="label-md">Cetak / PDF</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Background Formatting Toolbar -->
+    <div class="bg-surface border-b border-outline px-gutter-lg py-gutter-xs flex items-center gap-gutter-sm text-on-surface-muted" aria-hidden="true">
+      <span class="material-symbols-outlined" style="font-size: 17px;">undo</span>
+      <span class="material-symbols-outlined" style="font-size: 17px;">redo</span>
+      <div class="w-px h-5 bg-outline mx-gutter-xs"></div>
+      <span class="font-label text-label-sm">Teks normal</span>
+      <div class="w-px h-5 bg-outline mx-gutter-xs"></div>
+      <span class="font-label text-label-sm">Times New Roman</span>
+      <div class="w-px h-5 bg-outline mx-gutter-xs"></div>
+      <span class="font-label text-label-sm">12</span>
+    </div>
+
+    <!-- Background Canvas + Sidebar -->
+    <div class="flex-1 flex min-h-0" aria-hidden="true">
+      <main class="flex-1 bg-surface-desk px-gutter-xl py-gutter-2xl flex flex-col items-center">
+        <article class="a4-paper w-full max-w-3xl bg-surface text-paper-ink font-paper px-16 py-12">
+          <div class="text-center border-b-2 border-paper-ink pb-gutter-md">
+            <p class="font-paper text-paper-header uppercase font-bold">PEMERINTAH KOTA MAKASSAR</p>
+            <p class="font-paper text-paper-header uppercase font-bold">DINAS PERHUBUNGAN</p>
+            <p class="font-paper text-paper-sm mt-0.5">Jl. Jenderal Sudirman No. 12</p>
+          </div>
+          <div class="text-center mt-gutter-xl">
+            <p class="font-paper text-paper-title font-bold uppercase underline">SURAT TUGAS</p>
+            <p class="font-paper text-paper-body mt-gutter-xs">Nomor : [nomor_surat]</p>
+          </div>
+        </article>
+      </main>
+
+      <aside class="w-80 min-h-[1024px] bg-surface border-l border-outline p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between pb-gutter-md border-b border-outline">
+          <span class="font-title text-title-sm text-on-surface">Isian</span>
+          <span class="font-label text-label-xs px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">3/8 terisi</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Softly Dimmed Backdrop + Centered Modal Dialog -->
+    <div class="fixed inset-0 z-50 bg-on-surface/20 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="page-setup-title">
+      <div style="width: 480px;" class="max-w-full bg-surface border border-outline rounded-lg shadow-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h1 id="page-setup-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pengaturan Halaman</h1>
+          <button type="button" aria-label="Tutup pengaturan halaman" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Modal Body Form -->
+        <form class="flex flex-col gap-gutter-lg">
+
+          <!-- 2-Column Grid Row 1: Ukuran Kertas & Orientasi -->
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Ukuran Kertas</span>
+              <select aria-label="Ukuran Kertas" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="a4" selected>A4 (210 × 297 mm)</option>
+                <option value="f4">F4 / Folio (215 × 330 mm)</option>
+                <option value="letter">Letter (216 × 279 mm)</option>
+              </select>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Orientasi</span>
+              <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-sm bg-surface-desk border border-outline" role="radiogroup" aria-label="Orientasi Halaman">
+                <button id="orient-potret" type="button" role="radio" aria-checked="true" class="inline-flex items-center justify-center gap-gutter-xs py-1.5 px-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">crop_portrait</span>
+                  <span data-design-text-token="label-sm">Potret</span>
+                </button>
+                <button id="orient-lanskap" type="button" role="radio" aria-checked="false" class="inline-flex items-center justify-center gap-gutter-xs py-1.5 px-gutter-sm rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">crop_landscape</span>
+                  <span data-design-text-token="label-sm">Lanskap</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Margin Section: Margin (mm) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Margin (mm)</span>
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Atas</span>
+                <input type="number" value="20" min="0" max="100" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Bawah</span>
+                <input type="number" value="20" min="0" max="100" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kiri</span>
+                <input type="number" value="25" min="0" max="100" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kanan</span>
+                <input type="number" value="25" min="0" max="100" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <!-- 2-Column Grid Row 2: Font Default & Ukuran Default (pt) -->
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Font Default</span>
+              <select aria-label="Font Default" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="times" selected>Times New Roman</option>
+                <option value="arial">Arial</option>
+                <option value="calibri">Calibri</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Ukuran Default (pt)</span>
+              <input type="number" value="12" min="8" max="24" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Full-width Inputs: Header & Footer -->
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Header</span>
+              <input type="text" placeholder="(kosong)" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Footer</span>
+              <input type="text" placeholder="(kosong)" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Checkbox Row -->
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+            <input type="checkbox" class="w-4 h-4 rounded-xs border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tampilkan nomor halaman</span>
+          </label>
+
+        </form>
+
+        <!-- Modal Footer -->
+        <div class="pt-gutter-lg border-t border-outline flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm text-on-surface-muted hover:bg-surface-desk hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Batal</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Terapkan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var potretBtn = document.getElementById('orient-potret');
+      var lanskapBtn = document.getElementById('orient-lanskap');
+      function selectOrientation(active, inactive) {
+        active.setAttribute('aria-checked', 'true');
+        active.className = 'inline-flex items-center justify-center gap-gutter-xs py-1.5 px-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+        inactive.setAttribute('aria-checked', 'false');
+        inactive.className = 'inline-flex items-center justify-center gap-gutter-xs py-1.5 px-gutter-sm rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      }
+      if (potretBtn && lanskapBtn) {
+        potretBtn.addEventListener('click', function () { selectOrientation(potretBtn, lanskapBtn); });
+        lanskapBtn.addEventListener('click', function () { selectOrientation(lanskapBtn, potretBtn); });
+      }
+    })();
+  </script>
+
+
+</body></html>

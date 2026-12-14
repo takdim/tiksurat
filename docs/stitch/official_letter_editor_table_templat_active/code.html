@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Tugas CFD — Minggu Ini (Tabel &amp; Templat Aktif) | DIGIDES Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003733',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-desk': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'surface-subtle': '#F8FAFC',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'highlight': '#FEF08A',
+        'on-highlight': '#0F172A',
+        'paper-ink': '#000000',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'paper': ['"Tinos"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'paper-header': ['16px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-title': ['15px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'paper-body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'paper-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .a4-paper {
+      aspect-ratio: 210 / 297;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-surface-desk text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ZONE 1: Top Application Bar -->
+    <header class="bg-surface border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-lg sticky top-0 z-30">
+      <!-- Left: Logo, Editable Title, Subtle Text Menus -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined" style="font-size: 18px;">description</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <input type="text" value="Surat Tugas CFD — Minggu Ini" aria-label="Judul Dokumen" class="font-title text-title-md text-on-surface bg-transparent border border-transparent hover:border-outline focus:border-primary focus:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-sm py-gutter-xs w-64 truncate transition-colors duration-state-change ease-state-change">
+
+          <nav aria-label="Menu Dokumen" class="hidden md:flex items-center gap-gutter-xs relative">
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-muted hover:bg-surface-desk hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">File</span>
+            </button>
+
+            <!-- Active Templat Button + Open Dropdown Menu -->
+            <div class="relative">
+              <button id="templat-menu-btn" type="button" aria-expanded="true" aria-haspopup="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Templat</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">expand_less</span>
+              </button>
+
+              <!-- STATE 2: Open "Templat" Dropdown Menu (width 340px) -->
+              <div id="templat-dropdown" role="dialog" aria-label="Daftar Templat Surat" style="width: 340px;" class="absolute left-0 top-full mt-gutter-sm bg-surface border border-outline rounded-lg shadow-xl z-40 flex flex-col overflow-hidden">
+                <!-- Search Input -->
+                <div class="p-gutter-md border-b border-outline">
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-on-surface-muted absolute left-3 pointer-events-none" style="font-size: 17px;" aria-hidden="true">search</span>
+                    <input id="templat-search" type="search" placeholder="Cari templat..." aria-label="Cari templat" class="w-full pl-9 pr-gutter-md py-gutter-xs rounded-sm bg-surface-subtle border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                  </div>
+                </div>
+
+                <!-- Scrollable Sections -->
+                <div class="max-h-96 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+
+                  <!-- Section 1: TEMPLAT KUSTOM / BUATAN AI -->
+                  <section aria-label="Templat Kustom atau Buatan AI" class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="label-xs" class="px-gutter-sm pt-gutter-xs font-label text-label-xs text-on-surface-muted uppercase tracking-wider">TEMPLAT KUSTOM / BUATAN AI</h3>
+
+                    <!-- Active Item: Surat Tugas CFD -->
+                    <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm rounded bg-primary-container border border-primary flex items-start justify-between gap-gutter-sm transition-colors duration-state-change">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-gutter-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container truncate">Surat Tugas CFD</span>
+                          <span class="inline-flex items-center gap-0.5 px-gutter-xs py-0.5 rounded-xs bg-primary text-on-primary font-label text-label-xs shrink-0">
+                            <span class="material-symbols-outlined" style="font-size: 12px;" aria-hidden="true">auto_awesome</span>
+                            <span data-design-text-token="label-xs">AI</span>
+                          </span>
+                        </div>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container mt-0.5">A4 Potret · 8 isian</p>
+                      </div>
+                      <span class="material-symbols-outlined text-primary shrink-0 mt-0.5" style="font-size: 18px;" aria-hidden="true">check</span>
+                    </button>
+
+                    <!-- Item 2: Surat Bebas Perpustakaan -->
+                    <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle flex items-start justify-between gap-gutter-sm transition-colors duration-state-change">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-gutter-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Surat Bebas Perpustakaan</span>
+                          <span data-design-text-token="label-xs" class="px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted font-label text-label-xs shrink-0">Kustom</span>
+                        </div>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5">A4 Potret · 6 isian</p>
+                      </div>
+                    </button>
+                  </section>
+
+                  <!-- Section 2: TEMPLAT BAWAAN -->
+                  <section aria-label="Templat Bawaan" class="flex flex-col gap-gutter-xs border-t border-outline pt-gutter-sm">
+                    <h3 data-design-text-token="label-xs" class="px-gutter-sm font-label text-label-xs text-on-surface-muted uppercase tracking-wider">TEMPLAT BAWAAN</h3>
+
+                    <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle flex flex-col gap-0.5 transition-colors duration-state-change">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Surat Keterangan Domisili</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">A4 Potret · 12 isian</span>
+                    </button>
+
+                    <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle flex flex-col gap-0.5 transition-colors duration-state-change">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Surat Keterangan Usaha</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">A4 Potret · 10 isian</span>
+                    </button>
+
+                    <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle flex flex-col gap-0.5 transition-colors duration-state-change">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Undangan Rapat Rutin</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">A4 Potret · 7 isian</span>
+                    </button>
+                  </section>
+                </div>
+
+                <!-- Sticky Footer CTA -->
+                <div class="p-gutter-sm border-t border-outline bg-surface-subtle">
+                  <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline hover:border-primary text-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">+ Simpan dokumen ini sebagai Templat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-muted hover:bg-surface-desk hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Pengaturan Halaman</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Right: Primary Cetak / PDF + Isian Toggle Pill -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="toggle-isian-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">fact_check</span>
+          <span id="isian-pill-label" data-design-text-token="label-md" class="tabular-nums">Isian (3/8)</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">print</span>
+          <span data-design-text-token="label-md">Cetak / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ZONE 2: Formatting Toolbar + STATE 1: Contextual Table Toolbar (Row 3) -->
+    <div class="bg-surface border-b border-outline z-20" role="toolbar" aria-label="Bilah Alat Pemformatan">
+      <!-- Row 1 -->
+      <div class="flex items-center flex-wrap gap-gutter-xs px-gutter-lg py-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Urungkan" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">undo</span>
+          </button>
+          <button type="button" aria-label="Ulangi" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">redo</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm font-label text-label-sm text-on-surface hover:bg-surface-desk">
+          <span data-design-text-token="label-sm">Teks normal</span>
+          <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm font-label text-label-sm text-on-surface hover:bg-surface-desk">
+          <span data-design-text-token="label-sm">Times New Roman</span>
+          <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="inline-flex items-center border border-outline rounded-sm h-7 bg-surface">
+          <button type="button" aria-label="Perkecil ukuran font" class="w-6 h-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk font-label text-label-sm">−</button>
+          <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface tabular-nums border-x border-outline">12</span>
+          <button type="button" aria-label="Perbesar ukuran font" class="w-6 h-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk font-label text-label-sm">+</button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Tebal" class="w-7 h-7 rounded-sm inline-flex items-center justify-center bg-primary-container text-on-primary-container font-title text-label-md font-bold">B</button>
+          <button type="button" aria-label="Miring" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk font-paper text-label-md italic">I</button>
+          <button type="button" aria-label="Garis bawah" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk font-label text-label-md underline">U</button>
+          <button type="button" aria-label="Coret" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk font-label text-label-md line-through">S</button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Warna teks" class="w-7 h-7 rounded-sm inline-flex flex-col items-center justify-center text-on-surface hover:bg-surface-desk">
+            <span class="font-label text-label-sm font-bold leading-none">A</span>
+            <span class="w-4 h-0.5 bg-on-surface mt-0.5 rounded-full"></span>
+          </button>
+          <button type="button" aria-label="Sorotan kuning" class="w-7 h-7 rounded-sm inline-flex flex-col items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">ink_highlighter</span>
+            <span class="w-4 h-1 bg-highlight rounded-full"></span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Rata kiri" class="w-7 h-7 rounded-sm inline-flex items-center justify-center bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_align_left</span>
+          </button>
+          <button type="button" aria-label="Rata tengah" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_align_center</span>
+          </button>
+          <button type="button" aria-label="Rata kanan" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_align_right</span>
+          </button>
+          <button type="button" aria-label="Rata kiri kanan" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_align_justify</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <button type="button" aria-label="Spasi baris 1.15" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm text-on-surface-muted hover:bg-surface-desk">
+          <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_line_spacing</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.15</span>
+        </button>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Daftar poin" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_list_bulleted</span>
+          </button>
+          <button type="button" aria-label="Daftar bernomor" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_list_numbered</span>
+          </button>
+          <button type="button" aria-label="Kurangi indentasi" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_indent_decrease</span>
+          </button>
+          <button type="button" aria-label="Tambah indentasi" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_indent_increase</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Alat tabel aktif" class="w-7 h-7 rounded-sm inline-flex items-center justify-center bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">table_chart</span>
+          </button>
+          <button type="button" aria-label="Sisipkan gambar" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">image</span>
+          </button>
+          <button type="button" aria-label="Sisipkan variabel" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">{ }</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Compact Secondary Bar -->
+      <div class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-xs border-t border-outline">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface hover:bg-surface-desk">
+            <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm">Blok &amp; Kop Surat</span>
+            <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div class="w-px h-4 bg-outline" aria-hidden="true"></div>
+
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">format_clear</span>
+            <span data-design-text-token="label-sm">Hapus Format (Tx)</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-ghost-with-icon" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-on-surface-muted font-label text-label-sm hover:bg-surface-desk hover:text-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">bookmark_add</span>
+          <span data-design-text-token="label-sm">Simpan jadi Templat</span>
+        </button>
+      </div>
+
+      <!-- STATE 1: Contextual Table Toolbar (Row 3, subtle light-slate strip) -->
+      <div class="bg-surface-subtle border-t border-outline px-gutter-lg py-gutter-xs flex items-center flex-wrap gap-gutter-xs" role="group" aria-label="Alat Kontekstual Tabel">
+        <!-- Badge "Tabel" -->
+        <span data-design-text-token="label-xs" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-xs bg-primary-container text-on-primary-container font-label text-label-xs mr-gutter-xs">
+          Tabel
+        </span>
+
+        <!-- Row & Column Insert / Delete -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" title="Sisipkan baris di atas" aria-label="Sisipkan baris di atas" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">add_row_above</span>
+          </button>
+          <button type="button" title="Sisipkan baris di bawah" aria-label="Sisipkan baris di bawah" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">add_row_below</span>
+          </button>
+          <button type="button" title="Sisipkan kolom di kiri" aria-label="Sisipkan kolom di kiri" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">add_column_left</span>
+          </button>
+          <button type="button" title="Sisipkan kolom di kanan" aria-label="Sisipkan kolom di kanan" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">add_column_right</span>
+          </button>
+          <button type="button" title="Hapus baris" aria-label="Hapus baris" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">playlist_remove</span>
+          </button>
+          <button type="button" title="Hapus kolom" aria-label="Hapus kolom" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">view_column</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- Merge / Split Cells -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" title="Gabungkan sel" aria-label="Gabungkan sel" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">cell_merge</span>
+          </button>
+          <button type="button" title="Pisahkan sel" aria-label="Pisahkan sel" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">splitscreen</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- 4 Border Mode Buttons ("Tanpa Garis" Active in Teal) -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" title="Garis Penuh" aria-label="Garis Penuh" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">border_all</span>
+          </button>
+          <button type="button" title="Tanpa Garis" aria-label="Tanpa Garis" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm bg-primary-container text-on-primary-container border border-primary font-label text-label-xs">
+            <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">border_clear</span>
+            <span data-design-text-token="label-xs">Tanpa Garis</span>
+          </button>
+          <button type="button" title="Garis Header Saja" aria-label="Garis Header Saja" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">border_top</span>
+          </button>
+          <button type="button" title="Garis Horizontal" aria-label="Garis Horizontal" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">border_horizontal</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- Vertical Align (Top, Middle, Bottom) -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" title="Rata Atas" aria-label="Rata Atas" class="w-7 h-7 rounded-sm inline-flex items-center justify-center bg-surface border border-outline text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">vertical_align_top</span>
+          </button>
+          <button type="button" title="Rata Tengah" aria-label="Rata Tengah" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">vertical_align_center</span>
+          </button>
+          <button type="button" title="Rata Bawah" aria-label="Rata Bawah" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">vertical_align_bottom</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- Cell Background Fill + Clear Fill -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" title="Warna latar sel" aria-label="Warna latar sel" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_color_fill</span>
+          </button>
+          <button type="button" title="Hapus warna latar" aria-label="Hapus warna latar" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">format_color_reset</span>
+          </button>
+        </div>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- Compact Width Input "Lebar: auto mm" -->
+        <label class="inline-flex items-center gap-gutter-xs px-gutter-sm h-7 rounded-sm bg-surface border border-outline">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Lebar:</span>
+          <input type="text" value="auto mm" aria-label="Lebar sel dalam milimeter" class="w-14 p-0 border-0 bg-transparent font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none tabular-nums">
+        </label>
+
+        <div class="w-px h-5 bg-outline mx-gutter-xs" aria-hidden="true"></div>
+
+        <!-- Red Trash Icon to Delete Table -->
+        <button type="button" title="Hapus tabel" aria-label="Hapus tabel" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-error hover:bg-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Body -->
+    <div class="flex-1 flex min-h-0 relative">
+
+      <!-- ZONE 3: Center Document Canvas -->
+      <main class="flex-1 bg-surface-desk overflow-y-auto px-gutter-xl py-gutter-2xl flex flex-col items-center relative">
+
+        <!-- A4 Paper Sheet (210:297) -->
+        <article aria-label="Lembar Surat A4" class="a4-paper w-full max-w-3xl bg-surface text-paper-ink font-paper px-16 py-12 flex flex-col justify-between">
+          <div>
+            <!-- Kop Surat -->
+            <header class="pb-gutter-sm">
+              <div class="flex items-center gap-gutter-lg">
+                <div class="w-16 h-16 shrink-0 flex items-center justify-center border border-dashed border-outline-strong rounded-sm bg-surface-subtle" aria-label="Logo Instansi">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10 text-on-surface-muted" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M24 5L39 11V23C39 33 32.5 40.5 24 43C15.5 40.5 9 33 9 23V11L24 5Z"></path>
+                    <circle cx="24" cy="21" r="6"></circle>
+                    <path d="M17 32C19.2 30.2 21.5 29.5 24 29.5C26.5 29.5 28.8 30.2 31 32"></path>
+                  </svg>
+                </div>
+
+                <div class="flex-1 text-center pr-16">
+                  <p data-design-text-token="paper-header" class="font-paper text-paper-header uppercase tracking-wide text-paper-ink">PEMERINTAH KOTA MAKASSAR</p>
+                  <p data-design-text-token="paper-header" class="font-paper text-paper-header uppercase tracking-wide text-paper-ink font-bold">DINAS PERHUBUNGAN</p>
+                  <p data-design-text-token="paper-sm" class="font-paper text-paper-sm text-paper-ink mt-0.5">Jl. Jenderal Sudirman No. 12</p>
+                </div>
+              </div>
+
+              <div class="mt-gutter-md border-t-2 border-paper-ink">
+                <div class="border-t border-paper-ink mt-0.5"></div>
+              </div>
+            </header>
+
+            <!-- Document Title & Number -->
+            <div class="text-center mt-gutter-xl mb-gutter-lg">
+              <h1 data-design-text-token="paper-title" class="font-paper text-paper-title font-bold uppercase underline underline-offset-4 text-paper-ink">SURAT TUGAS</h1>
+              <p data-design-text-token="paper-body" class="font-paper text-paper-body text-paper-ink mt-gutter-xs">
+                Nomor :
+                <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-body text-body-sm align-baseline">[nomor_surat]</span>
+              </p>
+            </div>
+
+            <!-- Introductory Paragraph -->
+            <p data-design-text-token="paper-body" class="font-paper text-paper-body text-paper-ink text-pretty leading-relaxed mb-gutter-lg">
+              Yang bertanda tangan di bawah ini menugaskan kepada pegawai yang namanya tercantum di bawah ini untuk melaksanakan tugas
+              <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-paper text-paper-body align-baseline">Pengamanan dan Penertiban Car Free Day</span>
+              dengan ketentuan sebagai berikut:
+            </p>
+
+            <!-- 3-Column Borderless Biodata Table with Actively Focused Cell -->
+            <table class="w-full border-collapse mb-gutter-xl" aria-label="Rincian Petugas dan Tugas">
+              <tbody>
+                <tr>
+                  <td class="w-36 py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">Nama</td>
+                  <td class="w-6 py-gutter-xs px-gutter-xs border border-dashed border-outline font-paper text-paper-body text-paper-ink text-center align-top">:</td>
+                  <!-- Actively Focused Cell -->
+                  <td class="py-gutter-xs px-gutter-sm border-2 border-primary bg-primary-container/30 font-paper text-paper-body text-paper-ink align-top relative">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-paper text-paper-body font-bold">Andi Saputra</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="w-36 py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">Jabatan</td>
+                  <td class="w-6 py-gutter-xs px-gutter-xs border border-dashed border-outline font-paper text-paper-body text-paper-ink text-center align-top">:</td>
+                  <td class="py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-paper text-paper-body">Staf Lapangan</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="w-36 py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">Hari/Tanggal</td>
+                  <td class="w-6 py-gutter-xs px-gutter-xs border border-dashed border-outline font-paper text-paper-body text-paper-ink text-center align-top">:</td>
+                  <td class="py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-body text-body-sm">[hari_tanggal]</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="w-36 py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">Waktu</td>
+                  <td class="w-6 py-gutter-xs px-gutter-xs border border-dashed border-outline font-paper text-paper-body text-paper-ink text-center align-top">:</td>
+                  <td class="py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-body text-body-sm">[waktu]</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="w-36 py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">Tempat</td>
+                  <td class="w-6 py-gutter-xs px-gutter-xs border border-dashed border-outline font-paper text-paper-body text-paper-ink text-center align-top">:</td>
+                  <td class="py-gutter-xs px-gutter-sm border border-dashed border-outline font-paper text-paper-body text-paper-ink align-top">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-paper text-paper-body">Jl. Jenderal Sudirman</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p data-design-text-token="paper-body" class="font-paper text-paper-body text-paper-ink text-pretty leading-relaxed">
+              Demikian surat tugas ini dibuat untuk dilaksanakan dengan sebaik-baiknya dan penuh tanggung jawab.
+            </p>
+          </div>
+
+          <!-- Signature Block -->
+          <div class="flex justify-end mt-gutter-2xl pt-gutter-lg">
+            <div class="w-64 text-left font-paper text-paper-body text-paper-ink">
+              <p data-design-text-token="paper-body">Makassar, ...................... 2026</p>
+              <p class="mt-gutter-xs">
+                <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-body text-body-sm">[jabatan_pamong]</span>
+              </p>
+              <div class="h-16" aria-hidden="true"></div>
+              <p class="underline underline-offset-4 font-bold">
+                <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-xs bg-primary-container text-on-primary-container font-body text-body-sm no-underline font-normal">[nama_pamong]</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bottom-Left Floating Pill Status Bar -->
+        <div class="sticky bottom-4 self-start mt-gutter-lg z-10">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline shadow-sm font-label text-label-sm text-on-surface-muted tabular-nums">
+            <span data-design-text-token="label-sm">1 halaman · A4 · 142 kata</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- ZONE 4: Right Collapsible Sidebar ("Isian" Panel, 320px) -->
+      <aside id="isian-sidebar" aria-label="Panel Isian Variabel" class="w-80 min-h-[1024px] bg-surface border-l border-outline flex flex-col shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Isian</h2>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums">
+              3/8 terisi
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Tambah isian baru" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+            </button>
+            <button type="button" aria-label="Hapus semua isian" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+              <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">ink_eraser</span>
+            </button>
+            <button type="button" aria-label="Tutup panel Isian" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-desk hover:text-on-surface">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="f-nomor" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Nomor Surat</label>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-nomor" type="text" placeholder="mis. 800/142/Dishub/XII/2026" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span>
+                <label for="f-perihal" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Perihal</label>
+              </div>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-perihal" type="text" value="Pengamanan dan Penertiban Car Free Day" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span>
+                <label for="f-nama" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Nama Petugas</label>
+              </div>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-nama" type="text" value="Andi Saputra" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="f-hari" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Hari &amp; Tanggal</label>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-hari" type="text" placeholder="mis. Minggu, 14 Desember 2026" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="f-waktu" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Waktu</label>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-waktu" type="text" placeholder="mis. 06.00 – 10.00 WITA" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span>
+                <label for="f-tempat" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Tempat Tugas</label>
+              </div>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-tempat" type="text" value="Jl. Jenderal Sudirman" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="f-jpamong" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Jabatan Pamong</label>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-jpamong" type="text" placeholder="mis. Kepala Dinas Perhubungan" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-subtle border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="f-npamong" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Nama Pamong</label>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs px-gutter-xs py-0.5 rounded-xs bg-surface-desk text-on-surface-muted tabular-nums">1×</span>
+            </div>
+            <input id="f-npamong" type="text" placeholder="mis. Drs. H. Ahmad Fauzi, M.Si" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+
+
+</body></html>

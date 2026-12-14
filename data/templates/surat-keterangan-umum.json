@@ -1,0 +1,26 @@
+{
+  "id": "surat-keterangan-umum",
+  "name": "Surat Keterangan Umum",
+  "category": "builtin",
+  "pageSettings": {
+    "paperSize": "a4",
+    "orientation": "portrait",
+    "margins": { "top": 20, "bottom": 20, "left": 25, "right": 25 },
+    "fontFamily": "Times New Roman",
+    "fontSize": 12,
+    "headerText": "",
+    "footerText": "",
+    "showPageNumbers": false
+  },
+  "variables": [
+    { "key": "nomor_surat", "label": "Nomor Surat", "placeholder": "mis. 470/021/Kel/XII/2026" },
+    { "key": "nama_lengkap", "label": "Nama Lengkap", "placeholder": "mis. Siti Rahmawati" },
+    { "key": "nik", "label": "NIK", "placeholder": "mis. 7371012345670001" },
+    { "key": "alamat", "label": "Alamat", "placeholder": "mis. Jl. Veteran Selatan No. 45" },
+    { "key": "keperluan", "label": "Keperluan", "placeholder": "mis. Pengurusan Administrasi Bank" },
+    { "key": "tanggal_surat", "label": "Tanggal Surat", "placeholder": "mis. 7 Desember 2026" },
+    { "key": "nama_pejabat", "label": "Nama Pejabat", "placeholder": "mis. H. Muhammad Idris, S.Sos" }
+  ],
+  "html": "<p style=\"text-align: center; font-size: 14pt;\"><strong>PEMERINTAH KELURAHAN / DESA</strong></p><p style=\"text-align: center; font-size: 10pt;\">Jl. Poros Utama No. 10</p><hr data-block=\"kop-divider\" /><p style=\"text-align: center; font-size: 14pt;\"><strong><u>SURAT KETERANGAN</u></strong></p><p style=\"text-align: center;\">Nomor : <span data-var=\"nomor_surat\" data-empty-label=\"[nomor_surat]\">[nomor_surat]</span></p><p>Yang bertanda tangan di bawah ini menerangkan dengan sebenarnya bahwa:</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 150px;\"><p>Nama</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><strong><span data-var=\"nama_lengkap\" data-empty-label=\"[nama_lengkap]\">[nama_lengkap]</span></strong></p></td></tr><tr><td style=\"width: 150px;\"><p>NIK</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"nik\" data-empty-label=\"[nik]\">[nik]</span></p></td></tr><tr><td style=\"width: 150px;\"><p>Alamat</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"alamat\" data-empty-label=\"[alamat]\">[alamat]</span></p></td></tr><tr><td style=\"width: 150px;\"><p>Keperluan</p></td><td style=\"width: 20px; text-align: center;\"><p>:</p></td><td><p><span data-var=\"keperluan\" data-empty-label=\"[keperluan]\">[keperluan]</span></p></td></tr></tbody></table><p>Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.</p><table data-border=\"none\" style=\"width: 100%;\"><tbody><tr><td style=\"width: 55%;\"><p></p></td><td style=\"width: 45%;\"><p>Dikeluarkan pada: <span data-var=\"tanggal_surat\" data-empty-label=\"[tanggal_surat]\">[tanggal_surat]</span></p><p>Kepala Kelurahan / Desa</p><p><br /></p><p><br /></p><p><strong><u><span data-var=\"nama_pejabat\" data-empty-label=\"[nama_pejabat]\">[nama_pejabat]</span></u></strong></p></td></tr></tbody></table>",
+  "updatedAt": "2026-12-07T00:00:00.000Z"
+}
